@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARC LEAGUE OD</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #0d0d0d;
+            color: #f2f2f2;
+        }
+
+        header {
+            background: #1a1a1a;
+            padding: 20px;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        nav {
+            background: #111;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: #00aaff;
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+
+        nav a:hover {
+            color: #66d9ff;
+        }
+
+        .content {
+            padding: 40px;
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+        }
+
+        table {
+            width: 70%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            font-size: 1.1rem;
+        }
+
+        th, td {
+            border: 1px solid #444;
+            padding: 10px;
+        }
+
+        th {
+            background: #222;
+        }
+
+        #editToggle {
+            background:#00aaff;
+            color:#fff;
+            padding:10px 20px;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            margin-bottom:20px;
+            display:none;
+        }
+
+        footer {
+            background: #1a1a1a;
+            padding: 15px;
+            text-align: center;
+            margin-top: 40px;
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        ARC!
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+    </nav>
+
+    <div class="content">
+        <h2>Team Points Table</h2>
+
+        <!-- Hidden edit button -->
+        <button id="editToggle">Enable Editing</button>
+
+        <!-- 14‑team table -->
+        <table id="pointsTable">
+            <tr>
+                <th>Team</th>
+                <th>Points</th>
+            </tr>
+
+            <tr><td>Team 1</td><td>0</td></tr>
+            <tr><td>Team 2</td><td>0</td></tr>
+            <tr><td>Team 3</td><td>0</td></tr>
+            <tr><td>Team 4</td><td>0</td></tr>
+            <tr><td>Team 5</td><td>0</td></tr>
+            <tr><td>Team 6</td><td>0</td></tr>
+            <tr><td>Team 7</td><td>0</td></tr>
+            <tr><td>Team 8</td><td>0</td></tr>
+            <tr><td>Team 9</td><td>0</td></tr>
+            <tr><td>Team 10</td><td>0</td></tr>
+            <tr><td>Team 11</td><td>0</td></tr>
+            <tr><td>Team 12</td><td>0</td></tr>
+            <tr><td>Team 13</td><td>0</td></tr>
+            <tr><td>Team 14</td><td>0</td></tr>
+        </table>
+
+        <!-- Edit mode script -->
+        <script>
+            const secret = "albie123"; // change this to your own password
+
+            document.addEventListener("keydown", function(e) {
+                if (e.key === "e") {
+                    let input = prompt("Enter edit password:");
+                    if (input === secret) {
+                        document.getElementById("editToggle").style.display = "inline-block";
+                    }
+                }
+            });
+
+            document.getElementById("editToggle").addEventListener("click", function() {
+                const table = document.getElementById("pointsTable");
+                const isEditable = table.getAttribute("contenteditable") === "true";
+
+                if (isEditable) {
+                    table.setAttribute("contenteditable", "false");
+                    this.textContent = "Enable Editing";
+                } else {
+                    table.setAttribute("contenteditable", "true");
+                    this.textContent = "Disable Editing";
+                }
+            });
+        </script>
+
+    </div>
+	<nav>
+    <a href="https://discord.gg/6rYDcSbueB" target="_blank">Discord</a>
+</nav>
+
+    <footer>
+        © 2026 My Website
+    </footer>
+
+</body>
+</html>
